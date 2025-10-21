@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frontend CRUD with REST API</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans">
+
+  <div class="max-w-5xl mx-auto p-8">
+    <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">
+      Frontend CRUD with REST API
+    </h1>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Create User -->
+      <div class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-blue-600 mb-4">Create User</h2>
+        <input id="createName" type="text" placeholder="Enter name" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-blue-400" />
+        <input id="createEmail" type="email" placeholder="Enter email" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-blue-400" />
+        <button onclick="createUser()" class="w-full bg-blue-600 text-white rounded p-2 hover:bg-blue-700">
+          Add User
+        </button>
+      </div>
+
+      <!-- Update User -->
+      <div class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-green-600 mb-4">Update User</h2>
+        <input id="updateId" type="number" placeholder="User ID" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-green-400" />
+        <input id="updateName" type="text" placeholder="New name" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-green-400" />
+        <input id="updateEmail" type="email" placeholder="New email" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-green-400" />
+        <button onclick="updateUser()" class="w-full bg-green-600 text-white rounded p-2 hover:bg-green-700">
+          Update User
+        </button>
+      </div>
+
+      <!-- Delete User -->
+      <div class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
+        <h2 class="text-xl font-semibold text-red-600 mb-4">Delete User</h2>
+        <input id="deleteId" type="number" placeholder="User ID" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-red-400" />
+        <button onclick="deleteUser()" class="w-full bg-red-600 text-white rounded p-2 hover:bg-red-700">
+          Delete User
+        </button>
+      </div>
+    </div>
+
+    <!-- All Users -->
+    <div class="bg-white rounded-2xl shadow p-6 mt-8 hover:shadow-lg transition">
+      <h2 class="text-xl font-semibold text-purple-600 mb-4">All Users</h2>
+      <button onclick="loadUsers()" class="bg-purple-600 text-white rounded p-2 hover:bg-purple-700 mb-4">
+        Load Users
+      </button>
+      <div id="userList" class="overflow-x-auto border-t pt-4 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const apiUrl = 'https://jsonplaceholder.typicode.com/users'; // Example API
+
+    async function loadUsers() {
+      const res = await fetch(apiUrl);
+      const users = await res.json();
+      document.getElementById('userList').innerHTML = `
+        <table class="min-w-full border border-gray-200">
+          <thead class="bg-gray-50 text-left">
+            <tr>
+              <th class="py-2 px-3 border-b">ID</th>
+              <th class="py-2 px-3 border-b">Name</th>
+              <th class="py-2 px-3 border-b">Email</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${users.map(u => `
+              <tr>
+                <td class="py-2 px-3 border-b">${u.id}</td>
+                <td class="py-2 px-3 border-b">${u.name}</td>
+                <td class="py-2 px-3 border-b">${u.email}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    async function createUser() {
+      const name = document.getElementById('createName').value;
+      const email = document.getElementById('createEmail').value;
+      await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      });
+      alert('User Created!');
+      loadUsers();
+    }
+
+    async function updateUser() {
+      const id = document.getElementById('updateId').value;
+      const name = document.getElementById('updateName').value;
+      const email = document.getElementById('updateEmail').value;
+      await fetch(${apiUrl}/${id}, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      });
+      alert('User Updated!');
+      loadUsers();
+    }
+
+    async function deleteUser() {
+      const id = document.getElementById('deleteId').value;
+      await fetch(${apiUrl}/${id}, { method: 'DELETE' });
+      alert('User Deleted!');
+      loadUsers();
+    }
+  </script>
+</body>
+</html>
