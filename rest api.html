@@ -5,66 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frontend CRUD with REST API</title>
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Table styling -->
+  <style>
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: 10px; text-align: left; }
+    tbody tr:nth-child(odd) { background-color: #f9fafb; }
+    tbody tr:hover { background-color: #eef2ff; transition: 0.2s; }
+  </style>
 </head>
-<body class="bg-gray-100 text-gray-800 font-sans">
 
-  <div class="max-w-5xl mx-auto p-8">
-    <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">
-      Frontend CRUD with REST API
-    </h1>
+<body class="bg-gradient-to-br from-gray-100 to-blue-50 min-h-screen text-gray-800 font-sans dark:bg-gray-900 dark:text-gray-100 relative">
 
+  <!-- Dark mode toggle -->
+  <button onclick="document.body.classList.toggle('dark')" 
+    class="absolute top-4 right-4 bg-gray-800 text-white px-3 py-1 rounded">
+    🌙
+  </button>
+
+  <!-- Header -->
+  <h1 class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 text-center mb-10 mt-8">
+    Frontend CRUD with REST API
+  </h1>
+
+  <div class="max-w-6xl mx-auto p-8">
     <div class="grid md:grid-cols-3 gap-6">
 
       <!-- Create User -->
-      <div class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
-        <h2 class="text-xl font-semibold text-blue-600 mb-4">Create User</h2>
-        <input id="createName" type="text" placeholder="Enter name" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-blue-400" />
-        <input id="createEmail" type="email" placeholder="Enter email" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-blue-400" />
-        <button onclick="createUser()" class="w-full bg-blue-600 text-white rounded p-2 hover:bg-blue-700">
+      <div class="bg-white rounded-2xl shadow p-6 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-gray-800">
+        <h2 class="text-xl font-semibold text-blue-600 mb-4 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Create User
+        </h2>
+        <input id="createName" type="text" placeholder="Enter name"
+          class="w-full rounded-full border px-4 py-2 mb-3 focus:ring-2 focus:ring-blue-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+        <input id="createEmail" type="email" placeholder="Enter email"
+          class="w-full rounded-full border px-4 py-2 mb-3 focus:ring-2 focus:ring-blue-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+        <button onclick="createUser()" class="w-full bg-blue-600 text-white rounded-full p-2 hover:bg-blue-700">
           Add User
         </button>
       </div>
 
       <!-- Update User -->
-      <div class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
-        <h2 class="text-xl font-semibold text-green-600 mb-4">Update User</h2>
-        <input id="updateId" type="number" placeholder="User ID" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-green-400" />
-        <input id="updateName" type="text" placeholder="New name" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-green-400" />
-        <input id="updateEmail" type="email" placeholder="New email" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-green-400" />
-        <button onclick="updateUser()" class="w-full bg-green-600 text-white rounded p-2 hover:bg-green-700">
+      <div class="bg-white rounded-2xl shadow p-6 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-gray-800">
+        <h2 class="text-xl font-semibold text-green-600 mb-4 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+          Update User
+        </h2>
+        <input id="updateId" type="number" placeholder="User ID"
+          class="w-full rounded-full border px-4 py-2 mb-3 focus:ring-2 focus:ring-green-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+        <input id="updateName" type="text" placeholder="New name"
+          class="w-full rounded-full border px-4 py-2 mb-3 focus:ring-2 focus:ring-green-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+        <input id="updateEmail" type="email" placeholder="New email"
+          class="w-full rounded-full border px-4 py-2 mb-3 focus:ring-2 focus:ring-green-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+        <button onclick="updateUser()" class="w-full bg-green-600 text-white rounded-full p-2 hover:bg-green-700">
           Update User
         </button>
       </div>
 
       <!-- Delete User -->
-      <div class="bg-white rounded-2xl shadow p-6 hover:shadow-lg transition">
-        <h2 class="text-xl font-semibold text-red-600 mb-4">Delete User</h2>
-        <input id="deleteId" type="number" placeholder="User ID" class="w-full border rounded p-2 mb-3 focus:ring-2 focus:ring-red-400" />
-        <button onclick="deleteUser()" class="w-full bg-red-600 text-white rounded p-2 hover:bg-red-700">
+      <div class="bg-white rounded-2xl shadow p-6 transform transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-gray-800">
+        <h2 class="text-xl font-semibold text-red-600 mb-4 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+          Delete User
+        </h2>
+        <input id="deleteId" type="number" placeholder="User ID"
+          class="w-full rounded-full border px-4 py-2 mb-3 focus:ring-2 focus:ring-red-400 focus:outline-none dark:bg-gray-700 dark:border-gray-600" />
+        <button onclick="deleteUser()" class="w-full bg-red-600 text-white rounded-full p-2 hover:bg-red-700">
           Delete User
         </button>
       </div>
     </div>
 
-    <!-- All Users -->
-    <div class="bg-white rounded-2xl shadow p-6 mt-8 hover:shadow-lg transition">
+    <!-- All Users Section -->
+    <div class="bg-white rounded-2xl shadow p-6 mt-8 transform transition duration-300 hover:-translate-y-1 hover:shadow-2xl dark:bg-gray-800">
       <h2 class="text-xl font-semibold text-purple-600 mb-4">All Users</h2>
-      <button onclick="loadUsers()" class="bg-purple-600 text-white rounded p-2 hover:bg-purple-700 mb-4">
+      <button id="loadBtn" onclick="loadUsers()" 
+        class="bg-purple-600 text-white rounded-full p-2 hover:bg-purple-700 mb-4 flex items-center justify-center gap-2">
+        <span id="loader" class="hidden animate-spin border-2 border-t-transparent border-white rounded-full w-4 h-4"></span>
         Load Users
       </button>
       <div id="userList" class="overflow-x-auto border-t pt-4 text-sm"></div>
     </div>
   </div>
 
+  <!-- Footer -->
+  <footer class="text-center mt-12 text-sm text-gray-500 dark:text-gray-400">
+    © 2025 CRUD App • Powered by REST API
+  </footer>
+
+  <!-- JavaScript -->
   <script>
     const apiUrl = 'https://jsonplaceholder.typicode.com/users'; // Example API
 
+    // Toast notification
+    function showToast(msg, color = 'green') {
+      const toast = document.createElement('div');
+      toast.textContent = msg;
+      toast.className = fixed top-5 right-5 bg-${color}-600 text-white px-4 py-2 rounded shadow-lg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 2500);
+    }
+
     async function loadUsers() {
+      const loader = document.getElementById('loader');
+      loader.classList.remove('hidden');
       const res = await fetch(apiUrl);
       const users = await res.json();
+      loader.classList.add('hidden');
+
       document.getElementById('userList').innerHTML = `
         <table class="min-w-full border border-gray-200">
-          <thead class="bg-gray-50 text-left">
+          <thead class="bg-gray-50 text-left dark:bg-gray-700">
             <tr>
               <th class="py-2 px-3 border-b">ID</th>
               <th class="py-2 px-3 border-b">Name</th>
@@ -91,7 +149,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email })
       });
-      alert('User Created!');
+      showToast('User Created!', 'blue');
       loadUsers();
     }
 
@@ -104,14 +162,14 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email })
       });
-      alert('User Updated!');
+      showToast('User Updated!', 'green');
       loadUsers();
     }
 
     async function deleteUser() {
       const id = document.getElementById('deleteId').value;
       await fetch(${apiUrl}/${id}, { method: 'DELETE' });
-      alert('User Deleted!');
+      showToast('User Deleted!', 'red');
       loadUsers();
     }
   </script>
